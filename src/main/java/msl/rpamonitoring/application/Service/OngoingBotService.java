@@ -34,7 +34,7 @@ public class OngoingBotService {
             if (isOngoing(schedule, currentDayOfWeek, currentDayOfMonth, currentTime)) {
                 for (LocalTime startTime : schedule.getStartTime()) {
                     LocalTime endTime = schedule.getEndTime().get(schedule.getStartTime().indexOf(startTime));
-                    System.out.println("Start Time: " + startTime + ", End Time: " + endTime + ", Current Time: " + currentTime);
+                    // System.out.println("Start Time: " + startTime + ", End Time: " + endTime + ", Current Time: " + currentTime);
 
                     boolean isOngoing = false;
                     if (startTime.isBefore(endTime)) {
@@ -57,7 +57,7 @@ public class OngoingBotService {
                 }
             }
         }
-
+        System.out.println("Ongoing Bots: " + ongoingBots);
         return ongoingBots;
     }
 

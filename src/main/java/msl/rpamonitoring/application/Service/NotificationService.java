@@ -1,6 +1,7 @@
 package msl.rpamonitoring.application.Service;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -21,19 +22,25 @@ public class NotificationService {
 
     private Set<Long> sentNotifications = new HashSet<>();
 
-     @Scheduled(fixedRate = 60000)
+    @Scheduled(fixedRate = 60000)
     public void sendNotifications() {
         List<BotDto> upcomingBots = upcomingBotService.getUpcomingBots();
+        LocalDateTime now = LocalDateTime.now();
 
         for (BotDto bot : upcomingBots) {
-            LocalDateTime now = LocalDateTime.now();
             LocalDateTime notificationTime = LocalDateTime.of(bot.getDate(), bot.getNotificationTime());
-            // System.out.println(bot);
-             if (notificationTime.equals(now) && !sentNotifications.contains(bot.getProcessId())) {
+
+            // Check if the notification time is within the current minute
+            if (ChronoUnit.MINUTES.between(notificationTime, now) == 0 && !sentNotifications.contains(bot.getProcessId())) {
                 notificationSenderService.sendNotification(bot);
-                sentNotifications.add(bot.getProcessId()); 
+                sentNotifications.add(bot.getProcessId());
             }
         }
     }
 
+    // Clear sent notifications at midnight
+    @Scheduled(cron = "0 0 0 * * ?")
+    public void resetSentNotifications() {
+        sentNotifications.clear();
+    }
 }
