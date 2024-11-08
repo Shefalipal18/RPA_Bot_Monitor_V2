@@ -1,5 +1,6 @@
 package msl.rpamonitoring.application.Entity;
 
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 import jakarta.persistence.Entity;
@@ -43,7 +44,7 @@ public class BotExecution {
     @JoinColumn(name="process_id")
     private Process process;
 
-    private LocalTime createdAt;
-    private LocalTime updatedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
 }   

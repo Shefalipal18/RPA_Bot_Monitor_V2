@@ -1,6 +1,7 @@
 package msl.rpamonitoring.application.Service;
 
 
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
 
@@ -47,7 +48,7 @@ public class BotExecutionService {
         botExecution.setAcceptedBy(user);
         botExecution.setRemarks(botExecutionDto.getRemarks());
         botExecution.setStatus(botExecutionDto.getStatus());
-        botExecution.setCreatedAt(LocalTime.now());
+        botExecution.setCreatedAt(LocalDateTime.now());
 
 
         return botExecutionRepository.save(botExecution);

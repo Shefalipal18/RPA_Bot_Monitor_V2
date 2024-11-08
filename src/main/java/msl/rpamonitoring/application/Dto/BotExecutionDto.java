@@ -1,6 +1,7 @@
 package msl.rpamonitoring.application.Dto;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 import lombok.Data;
@@ -16,8 +17,8 @@ public class BotExecutionDto {
     private String remarks;
     private boolean isAccepted;
     private String acceptedBy;  
-    private LocalTime createdAt;
-    private LocalTime updatedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
     private Long processId;
     private Long userId;
 
