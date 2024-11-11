@@ -5,7 +5,7 @@ import msl.rpamonitoring.application.Enum.Status;
 
 @Data
 public class BotUpdationExecutionDto {
-    private Long id;
+    private Long processid;
     private Status status;
     private String remarks;
 }

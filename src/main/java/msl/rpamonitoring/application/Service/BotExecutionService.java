@@ -1,6 +1,7 @@
 package msl.rpamonitoring.application.Service;
 
 
+import msl.rpamonitoring.application.Enum.Status;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -49,7 +50,7 @@ public class BotExecutionService {
         botExecution.setRemarks(botExecutionDto.getRemarks());
         botExecution.setStatus(botExecutionDto.getStatus());
         botExecution.setCreatedAt(LocalDateTime.now());
-
+        botExecution.setAccepted(botExecutionDto.isAccepted());
 
         return botExecutionRepository.save(botExecution);
 
@@ -61,10 +62,14 @@ public class BotExecutionService {
     }
 
     public BotExecution updateBot(BotUpdationExecutionDto botupdationdto ) {
-        BotExecution botExecution = botExecutionRepository.findById(botupdationdto.getId())
-                .orElseThrow(() -> new RuntimeException("BotExecution not found with id: " + botupdationdto.getId()));
+        BotExecution botExecution = botExecutionRepository.findById(botupdationdto.getProcessid())
+                .orElseThrow(() -> new RuntimeException("No Bot that is Ongoing is found with this processId: " + botupdationdto.getProcessid()));
         
         // Update only remarks and status if they are present in the DTO
+        if (botExecution.getStatus() != Status.ONGOING) {
+            throw new RuntimeException("Only bots with 'ONGOING' status can be updated.");
+        }        
+
         if (botupdationdto.getRemarks() != null) {
             botExecution.setRemarks(botupdationdto.getRemarks());
         }
