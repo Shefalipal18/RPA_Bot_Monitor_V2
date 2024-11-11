@@ -50,6 +50,7 @@ public class OngoingBotService {
                         ongoingBot.setProcessId(schedule.getProcess().getId());
                         ongoingBot.setProcessName(schedule.getProcess().getProcessName());
                         ongoingBot.setStartTime(startTime);
+                        ongoingBot.setNotificationTime(startTime.minusMinutes(15));
                         ongoingBot.setEndTime(endTime);
                         ongoingBot.setDate(now.toLocalDate());
                         ongoingBots.add(ongoingBot);

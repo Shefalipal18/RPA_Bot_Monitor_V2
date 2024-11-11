@@ -2,7 +2,6 @@ package msl.rpamonitoring.application.Service;
 
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.*;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 
 import msl.rpamonitoring.application.Dto.BotExecutionDto;
+import msl.rpamonitoring.application.Dto.BotUpdationExecutionDto;
 import msl.rpamonitoring.application.Entity.BotExecution;
 
 import msl.rpamonitoring.application.Entity.User;
@@ -58,6 +58,23 @@ public class BotExecutionService {
     
     public List<BotExecution> getAllExecutedBot(){
         return botExecutionRepository.findAll();
+    }
+
+    public BotExecution updateBot(BotUpdationExecutionDto botupdationdto ) {
+        BotExecution botExecution = botExecutionRepository.findById(botupdationdto.getId())
+                .orElseThrow(() -> new RuntimeException("BotExecution not found with id: " + botupdationdto.getId()));
+        
+        // Update only remarks and status if they are present in the DTO
+        if (botupdationdto.getRemarks() != null) {
+            botExecution.setRemarks(botupdationdto.getRemarks());
+        }
+        if (botupdationdto.getStatus() != null) {
+            botExecution.setStatus(botupdationdto.getStatus());
+        }
+        
+        botExecution.setUpdatedAt(LocalDateTime.now());
+
+        return botExecutionRepository.save(botExecution);
     }
 
 }
