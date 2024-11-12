@@ -63,7 +63,7 @@ public class BotExecutionService {
 
     public BotExecution updateBot(BotUpdationExecutionDto botupdationdto ) {
         BotExecution botExecution = botExecutionRepository.findById(botupdationdto.getProcessid())
-                .orElseThrow(() -> new RuntimeException("No Bot that is Ongoing is found with this processId: " + botupdationdto.getProcessid()));
+                .orElseThrow(() -> new RuntimeException("BotExecution not found with id: " + botupdationdto.getProcessid()));
         
         // Update only remarks and status if they are present in the DTO
         if (botExecution.getStatus() != Status.ONGOING) {
