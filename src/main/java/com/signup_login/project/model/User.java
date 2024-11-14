@@ -45,11 +45,10 @@ public class User implements UserDetails {
     private String username;
 
     @NotBlank(message = "pass is req")
-    // @Size(min= 8, message = "password must be atleast 8 character")
+    
    
-    // @Pattern(regexp = "^(?=.*[A-Z])(?=.*[0-9])(?=.*[a-zA-Z])(?=\\S*$).{8,15}$", message = "Password must contain at least one uppercase letter, one number, no space and between 8 and 15 characters.")
-    @Pattern(regexp = "^(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d]{8,15}$", 
-    message = "Password must contain at least one uppercase letter, one number, no space, and be between 8 and 15 characters.")
+    @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,}$", message = "Password must contain at least one uppercase letter, one number, no space and between 8 and 15 characters.")
+    
 
     @Column(name = "password")
     private String password;

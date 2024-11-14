@@ -1,14 +1,17 @@
 package com.signup_login.project.service;
 
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 
+import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
-
-import com.signup_login.project.controller.SecretKeyGenerator;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -17,14 +20,25 @@ import io.jsonwebtoken.security.Keys;
 
 @Service
 public class JWTService {
-    // private final String SECRET_KEY = " bc29f718c772ed74ff1bdd4f9f4fc60230a52bba7cb5bbab518c9bc449901a2c";
-    private SecretKeyGenerator secretKeyGenerator;
-
-
-
+    // private String SECRET_KEY="bc29f718c772ed74ff1bdd4f9f4fc60230a52bba7cb5bbab518c9bc449901a2c";
+    private static String SECRET_KEY ;
+        
+    public JWTService(){
+        try {
+                KeyGenerator keyGen = KeyGenerator.getInstance("HmacSHA256");
+                SecretKey sk = keyGen.generateKey();
+                SECRET_KEY = Base64.getEncoder().encodeToString(sk.getEncoded());
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        }
+}
+    private SecretKey getSigninKey() {
+            byte[] keyBytes = Decoders.BASE64.decode(SECRET_KEY);
+            return Keys.hmacShaKeyFor(keyBytes);
+    }
 
     public String extraactUsername(String token) {
-        return extractAlClaims(token, Claims::getSubject);
+        return extractAllClaims(token, Claims::getSubject);
     }
 
 
@@ -39,19 +53,19 @@ public class JWTService {
     }
 
     private Date extractExpiration(String token){
-        return extractAlClaims(token, Claims::getExpiration);
+        return extractAllClaims(token, Claims::getExpiration);
     }
 
-    public <T> T extractAlClaims(String token, Function<Claims, T> resolver) {
-        Claims claims = extractAlClaims(token);
+    public <T> T extractAllClaims(String token, Function<Claims, T> resolver) {
+        Claims claims = extractAllClaims(token);
         return resolver.apply(claims);
     }
 
-    private Claims extractAlClaims(String token) {
+    private Claims extractAllClaims(String token) {
 
         return Jwts
         .parser()
-        .verifyWith(getSigningKey())
+        .verifyWith(getSigninKey())
         .build()
         .parseSignedClaims(token)
         .getPayload();
@@ -59,25 +73,17 @@ public class JWTService {
     }
 
     public String generateToken(com.signup_login.project.model.User user) {
-        String token = Jwts
-        .builder()
-        .subject(user.getUsername())
-        .issuedAt(new Date(System.currentTimeMillis()))
-        .expiration(new Date(System.currentTimeMillis() + 24*60*60*1000))
-        .signWith(getSigningKey())
-        .compact();
-
-        return token;
+        Map<String, Object> claims = new HashMap<>();
+        return Jwts.builder()
+                .claims()
+                .add(claims)
+                .subject(user.getUsername())
+                .issuedAt(new Date(System.currentTimeMillis()))
+                .expiration(new Date(System.currentTimeMillis() + 60 * 60 * 30))
+                .and()
+                .signWith(getSigninKey())
+                .compact();
         
-    }
-
-    // private SecretKey getSigninKey() {
-    //     byte[] Keybytes = Decoders.BASE64URL.decode(SECRET_KEY);
-    //     return Keys.hmacShaKeyFor(Keybytes);
-    // }
-    private SecretKey getSigningKey() {
-        byte[] keyBytes = Decoders.BASE64.decode(secretKeyGenerator.getSecretKey());
-        return Keys.hmacShaKeyFor(keyBytes);
     }
 
 }
