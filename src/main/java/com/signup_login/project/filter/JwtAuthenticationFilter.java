@@ -25,10 +25,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final UserDetailsServiceImp userDetailsService;
 
-   
-
-
-
     public JwtAuthenticationFilter(JWTService jwtService, UserDetailsServiceImp userDetailsService) {
         this.jwtService = jwtService;
         this.userDetailsService = userDetailsService;

@@ -8,6 +8,8 @@ import javax.crypto.SecretKey;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
+import com.signup_login.project.controller.SecretKeyGenerator;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -15,7 +17,10 @@ import io.jsonwebtoken.security.Keys;
 
 @Service
 public class JWTService {
-    private final String SECRET_KEY = " bc29f718c772ed74ff1bdd4f9f4fc60230a52bba7cb5bbab518c9bc449901a2c";
+    // private final String SECRET_KEY = " bc29f718c772ed74ff1bdd4f9f4fc60230a52bba7cb5bbab518c9bc449901a2c";
+    private SecretKeyGenerator secretKeyGenerator;
+
+
 
 
     public String extraactUsername(String token) {
@@ -46,7 +51,7 @@ public class JWTService {
 
         return Jwts
         .parser()
-        .verifyWith(getSigninKey())
+        .verifyWith(getSigningKey())
         .build()
         .parseSignedClaims(token)
         .getPayload();
@@ -59,16 +64,20 @@ public class JWTService {
         .subject(user.getUsername())
         .issuedAt(new Date(System.currentTimeMillis()))
         .expiration(new Date(System.currentTimeMillis() + 24*60*60*1000))
-        .signWith(getSigninKey())
+        .signWith(getSigningKey())
         .compact();
 
         return token;
         
     }
 
-    private SecretKey getSigninKey() {
-        byte[] Keybytes = Decoders.BASE64URL.decode(SECRET_KEY);
-        return Keys.hmacShaKeyFor(Keybytes);
+    // private SecretKey getSigninKey() {
+    //     byte[] Keybytes = Decoders.BASE64URL.decode(SECRET_KEY);
+    //     return Keys.hmacShaKeyFor(Keybytes);
+    // }
+    private SecretKey getSigningKey() {
+        byte[] keyBytes = Decoders.BASE64.decode(secretKeyGenerator.getSecretKey());
+        return Keys.hmacShaKeyFor(keyBytes);
     }
 
 }

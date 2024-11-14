@@ -38,7 +38,7 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
     return http
             .csrf(AbstractHttpConfigurer::disable)
             .authorizeHttpRequests(
-                req->req.requestMatchers("/login/**","/register/**")
+                req->req.requestMatchers("/auth/login","/auth/register")
                         .permitAll()
                         .anyRequest()
                         .authenticated()
@@ -59,6 +59,4 @@ public PasswordEncoder passwordEncoder(){
 public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
     return configuration.getAuthenticationManager();
 }
- 
-   
 }

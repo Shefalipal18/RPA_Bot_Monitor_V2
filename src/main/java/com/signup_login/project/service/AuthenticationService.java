@@ -1,5 +1,7 @@
 package com.signup_login.project.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -11,11 +13,12 @@ import com.signup_login.project.repository.UserRepository;
 
 @Service
 public class AuthenticationService {
-
+    @Autowired
     private final UserRepository repository;
 
     private final PasswordEncoder passwordEncoder;
 
+    @Autowired
     private final JWTService jwtService;
 
     private final AuthenticationManager authenticationManager;
@@ -28,7 +31,7 @@ public class AuthenticationService {
         this.authenticationManager = authenticationManager;
     }
 
-    public AuthenticationResponse register(User request) {
+    public ResponseEntity<?> register(User request) {
         User user = new User();
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
@@ -37,9 +40,7 @@ public class AuthenticationService {
         user.setRole(request.getRole());
 
         user = repository.save(user);
-
-        String token = jwtService.generateToken(user);
-        return new AuthenticationResponse (token);
+        return ResponseEntity.ok("User Registered Successfully");
      }
 
      public AuthenticationResponse authenticate(User request) {
